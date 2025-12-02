@@ -3,46 +3,36 @@ package com.example.myapplication
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 
 class StudentAdapter(
     private val list: MutableList<Student>,
-    private val listener: OnItemClick
-) : RecyclerView.Adapter<StudentAdapter.ViewHolder>() {
+    private val onClick: (Student, Int) -> Unit
+) : RecyclerView.Adapter<StudentAdapter.VH>() {
 
-    interface OnItemClick {
-        fun onItemClick(student: Student, position: Int)
-        fun onDeleteClick(position: Int)
-    }
-
-    inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val tvName: TextView = view.findViewById(R.id.tvName)
-        val tvId: TextView = view.findViewById(R.id.tvId)
-        val btnDelete: ImageView = view.findViewById(R.id.btnDelete)
+    inner class VH(v: View) : RecyclerView.ViewHolder(v) {
+        val tvMssv: TextView = v.findViewById(R.id.tvMSSV)
+        val tvName: TextView = v.findViewById(R.id.tvName)
 
         init {
-            view.setOnClickListener {
-                listener.onItemClick(list[adapterPosition], adapterPosition)
-            }
-            btnDelete.setOnClickListener {
-                listener.onDeleteClick(adapterPosition)
+            v.setOnClickListener {
+                onClick(list[adapterPosition], adapterPosition)
             }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): VH {
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.item_student, parent, false)
-        return ViewHolder(view)
+        return VH(view)
     }
 
-    override fun getItemCount(): Int = list.size
+    override fun getItemCount() = list.size
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+    override fun onBindViewHolder(holder: VH, position: Int) {
         val s = list[position]
+        holder.tvMssv.text = s.mssv
         holder.tvName.text = s.name
-        holder.tvId.text = s.id
     }
 }

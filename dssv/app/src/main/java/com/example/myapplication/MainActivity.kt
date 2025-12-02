@@ -1,66 +1,53 @@
 package com.example.myapplication
-import androidx.appcompat.app.AppCompatActivity
+
+import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.EditText
+import android.view.Menu
+import android.view.MenuItem
+import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var edtId: EditText
-    private lateinit var edtName: EditText
-    private lateinit var btnAdd: Button
-    private lateinit var btnUpdate: Button
-    private lateinit var rcvStudents: RecyclerView
-
-    private val students = mutableListOf<Student>()
+    private lateinit var rv: RecyclerView
     private lateinit var adapter: StudentAdapter
-    private var selectedIndex = -1
+
+    companion object {
+        val studentList = mutableListOf<Student>()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        edtId = findViewById(R.id.edtId)
-        edtName = findViewById(R.id.edtName)
-        btnAdd = findViewById(R.id.btnAdd)
-        btnUpdate = findViewById(R.id.btnUpdate)
-        rcvStudents = findViewById(R.id.rcvStudents)
+        rv = findViewById(R.id.rvStudents)
+        rv.layoutManager = LinearLayoutManager(this)
 
-        adapter = StudentAdapter(students, object : StudentAdapter.OnItemClick {
-            override fun onItemClick(student: Student, position: Int) {
-                selectedIndex = position
-                edtId.setText(student.id)
-                edtName.setText(student.name)
-            }
-
-            override fun onDeleteClick(position: Int) {
-                students.removeAt(position)
-                adapter.notifyItemRemoved(position)
-            }
-        })
-
-        rcvStudents.layoutManager = LinearLayoutManager(this)
-        rcvStudents.adapter = adapter
-
-        btnAdd.setOnClickListener {
-            val id = edtId.text.toString()
-            val name = edtName.text.toString()
-
-            students.add(Student(id, name))
-            adapter.notifyItemInserted(students.size - 1)
-
-            edtId.setText("")
-            edtName.setText("")
+        adapter = StudentAdapter(studentList) { student, pos ->
+            val intent = Intent(this, DetailActivity::class.java)
+            intent.putExtra("student", student)
+            intent.putExtra("position", pos)
+            startActivity(intent)
         }
 
-        btnUpdate.setOnClickListener {
-            if (selectedIndex != -1) {
-                students[selectedIndex].id = edtId.text.toString()
-                students[selectedIndex].name = edtName.text.toString()
-                adapter.notifyItemChanged(selectedIndex)
-            }
+        rv.adapter = adapter
+    }
+
+    override fun onResume() {
+        super.onResume()
+        adapter.notifyDataSetChanged()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_main, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId == R.id.menu_add) {
+            startActivity(Intent(this, AddStudentActivity::class.java))
         }
+        return true
     }
 }
