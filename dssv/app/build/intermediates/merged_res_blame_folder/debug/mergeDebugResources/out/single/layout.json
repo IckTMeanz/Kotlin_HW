@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.example.myapplication.app-mergeDebugResources-53:/layout/fragment_add_student.xml",
+        "source": "com.example.myapplication.app-main-56:/layout/fragment_add_student.xml"
+    },
+    {
+        "merged": "com.example.myapplication.app-mergeDebugResources-53:/layout/fragment_update_student.xml",
+        "source": "com.example.myapplication.app-main-56:/layout/fragment_update_student.xml"
+    }
+]

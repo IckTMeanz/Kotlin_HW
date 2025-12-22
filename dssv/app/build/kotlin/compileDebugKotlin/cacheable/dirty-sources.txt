@@ -1,0 +1,14 @@
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\StudentFormViewModel.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\DetailActivity.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\AddStudentFragment.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\UpdateStudentFragment.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\Student.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\build\generated\source\navigation-args\debug\com\example\myapplication\AddStudentFragmentDirections.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\build\generated\source\navigation-args\debug\com\example\myapplication\UpdateStudentFragmentDirections.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\build\generated\source\navigation-args\debug\com\example\myapplication\StudentListFragmentDirections.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\AddStudentActivity.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\StudentListFragment.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\MainActivity.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\build\generated\source\navigation-args\debug\com\example\myapplication\UpdateStudentFragmentArgs.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\StudentAdapter.kt
+D:\Desktop\2025.1\Kotlin\Kotlin_HW\Kotlin_HW\dssv\app\src\main\java\com\example\myapplication\StudentViewModel.kt
